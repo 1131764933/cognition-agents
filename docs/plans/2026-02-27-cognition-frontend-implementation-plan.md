@@ -1,5 +1,10 @@
 # Cognition Frontend Full Implementation Plan // 认知前端完整实现计划
 
+> **开发管理规范**
+> - 每个 Phase/Task 完成后必须测试验证通过后再提交
+> - 提交信息格式：`feat: [任务描述]`
+> - 测试命令：`npm run dev` 然后访问 http://localhost:3000
+
 > **基于 cognition-implementation-plan.md 和 cognition-learning-control-plan.md 完整功能展开**
 > // 结合两个计划文档的完整功能需求
 
