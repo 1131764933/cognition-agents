@@ -1,0 +1,17 @@
+{
+  "round_id": "round-001",
+  "goal": "",
+  "materials": [
+    {
+      "type": "text",
+      "name": "source-1772192587919.md",
+      "path": "materials/source-1772192587919.md"
+    }
+  ],
+  "constraints": {
+    "time": "40m",
+    "tools": "markdown",
+    "ability": "beginner"
+  },
+  "cognition_focus": ""
+}
