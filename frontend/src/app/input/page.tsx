@@ -14,6 +14,28 @@ export default function InputDeskPage() {
   const [status, setStatus] = useState("");
   const [response, setResponse] = useState<unknown>(null);
 
+  // 自动获取下一个轮次
+  async function getNextRoundId() {
+    try {
+      const res = await fetch("/api/archive");
+      const data = await res.json();
+      const rounds = data.rounds || [];
+      
+      // 找到有效轮次（有 materials 文件的）
+      let maxNum = 0;
+      for (const roundId of rounds) {
+        const num = parseInt(roundId.replace("round-", ""));
+        if (num > maxNum) maxNum = num;
+      }
+      
+      // 下一个轮次
+      const nextNum = maxNum + 1;
+      setRoundId(`round-${nextNum.toString().padStart(3, "0")}`);
+    } catch (e) {
+      setRoundId("round-001");
+    }
+  }
+
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
     setStatus("保存中...");
@@ -45,6 +67,8 @@ export default function InputDeskPage() {
     const json = await res.json();
     setResponse(json);
     setStatus("已保存到 study/workspace。");
+    // 保存当前轮次到 sessionStorage
+    sessionStorage.setItem("currentRoundId", roundId);
   }
 
   return (
@@ -75,11 +99,16 @@ export default function InputDeskPage() {
         <div className="grid grid-2">
           <div className="field">
             <label className="label">轮次 ID</label>
-            <input
-              value={roundId}
-              onChange={(e) => setRoundId(e.target.value)}
-              placeholder="例如：round-001（自动按轮次递增）"
-            />
+            <div className="row">
+              <input
+                value={roundId}
+                onChange={(e) => setRoundId(e.target.value)}
+                placeholder="例如：round-001（自动按轮次递增）"
+              />
+              <button type="button" onClick={getNextRoundId} className="secondary">
+                自动轮次
+              </button>
+            </div>
             <p className="muted">填什么：本次学习编号。示例：round-001、round-002。</p>
           </div>
           <div className="field">

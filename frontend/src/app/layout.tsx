@@ -31,19 +31,20 @@ export default function RootLayout({
         <div className="app-shell">
           <header className="topbar">
             <div className="brand">
-              <span className="brand-mark" aria-hidden="true">
-                <span className="sui-mark">S</span>
-                <span className="learn-mark">学习</span>
-              </span>
+              <div className="logo">
+                <span className="logo-sui">S</span>
+                <span className="logo-text">认知</span>
+              </div>
               <span className="brand-text">
-                <strong>认知学习工作台</strong>
-                <small>Sui 风格轻量学习控制台</small>
+                <strong>学习工作台</strong>
+                <small>Cognition Agent</small>
               </span>
             </div>
             <nav className="nav">
               <Link href="/">总览</Link>
               <Link href="/input">输入台</Link>
               <Link href="/cognition/mindmap">认知推导</Link>
+              <Link href="/cognition/qa">问答验证</Link>
               <Link href="/execution">执行台</Link>
               <Link href="/feedback">反馈</Link>
               <Link href="/control/console">控制台</Link>

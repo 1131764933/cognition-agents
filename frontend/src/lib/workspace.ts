@@ -19,8 +19,14 @@ export function filePath(roundId: string, fileName: string): string {
 export function normalizeRoundId(value: string): string {
   const raw = value.trim();
   if (!raw) return "round-001";
+  // 如果已经是 round-xxx 格式
   if (raw.startsWith("round-")) return raw;
-  return `round-${raw.padStart(3, "0")}`;
+  // 如果是纯数字，补全格式
+  if (/^\d+$/.test(raw)) {
+    return `round-${raw.padStart(3, "0")}`;
+  }
+  // 其他情况，强制加前缀
+  return `round-${raw}`;
 }
 
 export async function ensureDirs(roundId?: string): Promise<void> {
@@ -54,10 +60,24 @@ export async function listRounds(): Promise<string[]> {
   await ensureDirs();
   const roundsRoot = path.join(WORKSPACE_ROOT, "rounds");
   const entries = await fs.readdir(roundsRoot, { withFileTypes: true });
-  return entries
-    .filter((entry) => entry.isDirectory() && entry.name.startsWith("round-"))
-    .map((entry) => entry.name)
-    .sort();
+  
+  // 只返回有效的轮次（有资料或已完成至少一个阶段）
+  const validRounds: string[] = [];
+  for (const entry of entries) {
+    if (entry.isDirectory() && entry.name.startsWith("round-")) {
+      const roundPath = path.join(roundsRoot, entry.name);
+      // 检查是否有input-package.json或materials文件夹
+      try {
+        const files = await fs.readdir(roundPath);
+        if (files.includes("input-package.json") || files.includes("materials")) {
+          validRounds.push(entry.name);
+        }
+      } catch {
+        // 忽略错误
+      }
+    }
+  }
+  return validRounds.sort();
 }
 
 export function defaultSession(): SessionData {
