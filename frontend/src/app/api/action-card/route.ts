@@ -36,15 +36,21 @@ export async function POST(request: Request) {
     done_criteria: payload.done_criteria ?? existing.done_criteria,
     result_evidence: payload.result_evidence ?? existing.result_evidence,
     learning_prep: {
-      ...(existing.learning_prep ?? defaultActionCard().learning_prep),
+      ...(existing.learning_prep ?? defaultActionCard().learning_prep ?? { learning_topic: "", core_understanding: "", mini_practice_result: "" }),
       ...(payload.learning_prep ?? {}),
     },
     process_guard: {
-      ...(existing.process_guard ?? defaultActionCard().process_guard),
+      ...(existing.process_guard ?? defaultActionCard().process_guard ?? {
+        task_id: "", learning_object: "", phase: "启动" as const, dependency_status: "未满足" as const, risk_level: "低" as const,
+        cognition_heat: 0, learning_fatigue: 0, next_key_action: "", coverage_percent: 0, single_task_name: "",
+        evidence_summary: "", previous_round_diff: "", diff_explanation: "", stable_gain_note: ""
+      }),
       ...(payload.process_guard ?? {}),
     },
     recovery: {
-      ...(existing.recovery ?? defaultActionCard().recovery),
+      ...(existing.recovery ?? defaultActionCard().recovery ?? {
+        trigger_reason: "", unique_point: "", restated_goal: "", reduced_task: "", replacement_path: "", restart_note: ""
+      }),
       ...(payload.recovery ?? {}),
     },
   };

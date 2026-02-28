@@ -14,6 +14,27 @@ function arrayToLines(value: string[] | undefined): string {
   return value?.join("\n") ?? "";
 }
 
+// Helper to create a full process_guard object with defaults
+function createProcessGuard(partial: Partial<ActionCard["process_guard"]>): NonNullable<ActionCard["process_guard"]> {
+  return {
+    task_id: "",
+    learning_object: "",
+    phase: "启动",
+    dependency_status: "未满足",
+    risk_level: "低",
+    cognition_heat: 0,
+    learning_fatigue: 0,
+    next_key_action: "",
+    coverage_percent: 0,
+    single_task_name: "",
+    evidence_summary: "",
+    previous_round_diff: "",
+    diff_explanation: "",
+    stable_gain_note: "",
+    ...partial,
+  };
+}
+
 export default function ActionDeskPage() {
   const [roundId, setRoundId] = useState("round-001");
   const [status, setStatus] = useState("");
@@ -28,6 +49,14 @@ export default function ActionDeskPage() {
     result_evidence: [],
     next_action: "",
     process_guard: {
+      task_id: "",
+      learning_object: "",
+      phase: "启动",
+      dependency_status: "未满足",
+      risk_level: "低",
+      cognition_heat: 0,
+      learning_fatigue: 0,
+      next_key_action: "",
       coverage_percent: 0,
       single_task_name: "",
       evidence_summary: "",
@@ -50,6 +79,14 @@ export default function ActionDeskPage() {
     coreUnderstanding.trim().length > 0 &&
     miniPractice.trim().length > 0;
   const guard = actionCard.process_guard ?? {
+    task_id: "",
+    learning_object: "",
+    phase: "启动" as const,
+    dependency_status: "未满足" as const,
+    risk_level: "低" as const,
+    cognition_heat: 0,
+    learning_fatigue: 0,
+    next_key_action: "",
     coverage_percent: 0,
     single_task_name: "",
     evidence_summary: "",
@@ -178,7 +215,7 @@ export default function ActionDeskPage() {
         <p className="muted">不通过以下校验，系统不允许保存行动卡和提交结果。</p>
         <div className="grid grid-2">
           <div className="field">
-            <label className="label">1) 认知对齐覆盖率（>=80）</label>
+            <label className="label">1) 认知对齐覆盖率（&gt;=80）</label>
             <input
               type="number"
               min={0}
@@ -188,7 +225,7 @@ export default function ActionDeskPage() {
                 setActionCard((prev) => ({
                   ...prev,
                   process_guard: {
-                    ...(prev.process_guard ?? guard),
+                    ...(createProcessGuard(prev.process_guard)),
                     coverage_percent: Number(e.target.value || 0),
                   },
                 }))
@@ -203,7 +240,7 @@ export default function ActionDeskPage() {
                 setActionCard((prev) => ({
                   ...prev,
                   process_guard: {
-                    ...(prev.process_guard ?? guard),
+                    ...(createProcessGuard(prev.process_guard)),
                     single_task_name: e.target.value,
                   },
                 }))
@@ -219,7 +256,7 @@ export default function ActionDeskPage() {
                 setActionCard((prev) => ({
                   ...prev,
                   process_guard: {
-                    ...(prev.process_guard ?? guard),
+                    ...(createProcessGuard(prev.process_guard)),
                     evidence_summary: e.target.value,
                   },
                 }))
@@ -235,7 +272,7 @@ export default function ActionDeskPage() {
                 setActionCard((prev) => ({
                   ...prev,
                   process_guard: {
-                    ...(prev.process_guard ?? guard),
+                    ...(createProcessGuard(prev.process_guard)),
                     previous_round_diff: e.target.value,
                   },
                 }))
@@ -251,7 +288,7 @@ export default function ActionDeskPage() {
                 setActionCard((prev) => ({
                   ...prev,
                   process_guard: {
-                    ...(prev.process_guard ?? guard),
+                    ...(createProcessGuard(prev.process_guard)),
                     diff_explanation: e.target.value,
                   },
                 }))
@@ -267,7 +304,7 @@ export default function ActionDeskPage() {
                 setActionCard((prev) => ({
                   ...prev,
                   process_guard: {
-                    ...(prev.process_guard ?? guard),
+                    ...(createProcessGuard(prev.process_guard)),
                     stable_gain_note: e.target.value,
                   },
                 }))
