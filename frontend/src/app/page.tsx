@@ -68,11 +68,11 @@ export default function Home() {
               <path
                 key={`tentacle-${index}`}
                 d={generateTentaclePath(pos.x, pos.y)}
-                stroke="#e2e8f0"
-                strokeWidth="1"
+                stroke={module.color}
+                strokeWidth="6"
                 fill="none"
                 strokeLinecap="round"
-                opacity="0.3"
+                opacity="0.85"
               />
             );
           })}
